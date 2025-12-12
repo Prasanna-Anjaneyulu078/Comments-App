@@ -1,7 +1,11 @@
 import React,{useState, useEffect} from 'react'
 import axios from 'axios'
 import CommentItem from '../CommentItem'
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { Spinner } from 'react-bootstrap';
 import './index.css'
+
+const API_URL = "http://localhost:3002"
 
 const initialContainerBackgroundClassNames = [
   'amber', 'blue', 'orange', 'emerald', 'teal', 'red', 'light-blue',
@@ -17,17 +21,25 @@ const Comments = () => {
   const [commentsCount, setCommentsCount] = useState(0)
   const [name, setName] = useState('')
   const [commentText, setCommentText] = useState('')
+  const [loading, setLoading] = useState(true);
 
   // Fetch once
   
   useEffect(() => {
-    axios.get('http://localhost:3002/comments')
-      .then(result => {
-        setCommentsList(result.data)
-        setCommentsCount(result.data.length)
-      })
-      .catch(err => console.log(err))
-  }, [])
+    const fetchComments = async () => {
+      try {
+        const result = await axios.get(`${API_URL}/comments`);
+        setCommentsList(result.data);
+        setCommentsCount(result.data.length);
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setLoading(false); // stop spinner
+      }
+    };
+
+    fetchComments();
+  }, []);
 
   // Like Icon Toggle
   
@@ -40,7 +52,7 @@ const Comments = () => {
 
     const updatedComment = updatedList.find(c => c._id === id)
 
-    axios.put(`http://localhost:3002/comments/${id}`, {
+    axios.put(`${API_URL}/comments/${id}`, {
       isLiked: updatedComment.isLiked
     })
     .catch(err => console.log(err))
@@ -49,7 +61,7 @@ const Comments = () => {
   // Delete Comment
   
   const onDeleteComment = id => {
-    axios.delete(`http://localhost:3002/comments/${id}`)
+    axios.delete(`${API_URL}/comments/${id}`)
       .then(() => {
         const updatedList = commentsList.filter(c => c._id !== id)
         setCommentsList(updatedList)
@@ -71,7 +83,7 @@ const Comments = () => {
         color: getRandomColor()
       }
 
-      axios.post('http://localhost:3002/comments', newComment)
+      axios.post(`${API_URL}/comments`, newComment)
         .then(res => {
           setCommentsList(prev => [...prev, res.data])
           setCommentsCount(prev => prev + 1)
@@ -123,16 +135,22 @@ const Comments = () => {
         <span className="comments-count-span">{commentsCount}</span> Comments
       </p>
 
-      <ul className="comment-item-container">
-        {commentsList.map(eachComment => (
-          <CommentItem
-            key={eachComment._id}
-            commentList={eachComment}
-            onIsLike={onIsLikeIcon}
-            onDeleteComment={onDeleteComment}
-          />
-        ))}
-      </ul>
+      {loading ? (
+        <div className="text-center my-3">
+          <Spinner animation="border" variant="primary" />
+        </div>
+      ) : (
+        <ul className="comment-item-container">
+          {commentsList.map(eachComment => (
+            <CommentItem
+              key={eachComment._id}
+              commentList={eachComment}
+              onIsLike={onIsLikeIcon}
+              onDeleteComment={onDeleteComment}
+            />
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
