@@ -5,7 +5,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Spinner } from 'react-bootstrap';
 import './index.css'
 
-const API_URL = "http://localhost:3002"
+const API_URL = "https://comments-app-rose.vercel.app"
 
 const initialContainerBackgroundClassNames = [
   'amber', 'blue', 'orange', 'emerald', 'teal', 'red', 'light-blue',
