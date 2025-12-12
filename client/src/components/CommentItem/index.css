@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+.amber {
+  background-color: #f59e0b;
+}
+
+.blue {
+  background-color: #0b69ff;
+}
+
+.orange {
+  background-color: #f97316;
+}
+
+.emerald {
+  background-color: #10b981;
+}
+
+.teal {
+  background-color: #14b8a6;
+}
+
+.red {
+  background-color: #b91c1c;
+}
+
+.light-blue {
+  background-color: #0ea5e9;
+}
+
+/* Write your CSS here */
+li {
+  list-style-type: none;
+  margin-bottom: 20px;
+}
+.list-constiner {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.name-first-letter {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 50%;
+  padding: 8px 12px;
+}
+
+.comment-list-constiner {
+  margin-left: 5px;
+}
+
+.comment-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.comment-time {
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #475569;
+}
+
+.comment-desc {
+  font-size: 16px;
+  color: #334155;
+  font-weight: 400;
+}
+
+button {
+  outline: none;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.like-constiner {
+  display: flex;
+  padding: 7px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #334155;
+}
+
+.like-btn {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.like-btn img {
+  margin-right: 15px;
+}
+
+button img {
+  width: 20px;
+  height: 20px;
+}
+
+.normal-color {
+  color: #475569;
+}
+
+.liked-color {
+  color: #0284c7;
+}
